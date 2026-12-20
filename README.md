@@ -7,9 +7,9 @@
 | 檔案 | 主題 | 畫面外框 |
 | --- | --- | --- |
 | `variants/standard-borderless.html` | 普通版 | 無外框，直接呈現遊戲畫面 |
-| `variants/standard-framed.html` | 普通版 | 保留預覽外框介面 |
+| `variants/standard-framed.html` | 普通版 | 假的codepen預覽外框介面 |
 | `variants/christmas-borderless.html` | 聖誕版 | 無外框，直接呈現遊戲畫面 |
-| `variants/christmas-framed.html` | 聖誕版 | 保留預覽外框介面 |
+| `variants/christmas-framed.html` | 聖誕版 | 假的codepen預覽外框介面 |
 
 ## 開啟方式
 
