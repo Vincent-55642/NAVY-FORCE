@@ -270,7 +270,7 @@
         <h2 class="intro-section-title">第一戰線｜群島奪分決戰</h2>
         <p>搶占 A、B、C 三處海峽據點，控制據點即可持續累積制海積分；擊沉敵艦也能增加我方分數。先取得 1,000 分或全殲敵方艦隊即可獲勝。若敵方先達到 1,000 分（同時達標時以敵方達標計），或我方艦隊全數沉沒，作戰失敗。</p>
         <h2 class="intro-section-title">第二戰線｜軍港要塞防守</h2>
-        <p>守護南方軍港，迎擊連續三波敵軍攻勢。擊退第三波且軍港仍存即可獲勝；若軍港耐久歸零，或我方艦隊全數沉沒，防守任務失敗。</p>
+        <p>守護南方軍港，迎擊連續五波敵軍攻勢。擊退第五波且軍港仍存即可獲勝；若軍港耐久歸零，或我方艦隊全數沉沒，防守任務失敗。</p>
         <p>戰局即將展開。前往船塢選擇作戰模式，帶領艦隊投入海域。</p>
       </article>
     </div>
@@ -816,7 +816,7 @@ const GameState = {
   harborHp: 180000,
   harborMaxHp: 180000,
   defenseWave: 1,
-  maxDefenseWaves: 3,
+  maxDefenseWaves: 5,
   harborDefenseTimer: 0,
 
   player: null,
@@ -7367,7 +7367,9 @@ const MainLoop = (() => {
     const waveDoctrines = {
       1: { name: '第一波：高速雷擊艇群奇襲', classes: ['DD', 'DD', 'DD', 'DD'], role: 'TORPEDO_RUSH' },
       2: { name: '第二波：重巡洋艦東西雙翼包抄', classes: ['CA', 'CA', 'CA', 'DD'], role: 'CRUISER_PINCER' },
-      3: { name: '第三波：主力戰艦鋼鐵陣列總攻', classes: ['BB', 'BB', 'BB', 'CA'], role: 'BB_VANGUARD' }
+      3: { name: '第三波：主力戰艦鋼鐵陣列總攻', classes: ['BB', 'BB', 'BB', 'CA'], role: 'BB_VANGUARD' },
+      4: { name: '第四波：戰艦與巡洋艦聯合進攻', classes: ['BB', 'BB', 'CA', 'DD'], role: 'BB_VANGUARD' },
+      5: { name: '第五波：主力艦隊決戰攻勢', classes: ['BB', 'BB', 'BB', 'CA'], role: 'BB_VANGUARD' }
     };
     const doctrine = waveDoctrines[waveNum] || waveDoctrines[3];
     const selectedSpec = ShipDatabase.SHIPS[GameState.selectedNation] || ShipDatabase.SHIPS.USA_BB;
@@ -7507,7 +7509,7 @@ const MainLoop = (() => {
     document.getElementById('gameover-modal').style.display = 'none';
     document.getElementById('binocular-overlay').style.display = 'none';
     document.getElementById('hud-mission-mode').textContent = missionType === 'DEFENSE' ? '🏰 軍港要塞防守任務' : '⚔️ 群島奪分決戰';
-    document.getElementById('hud-objective-tag').textContent = missionType === 'DEFENSE' ? '堅守 3 波攻勢' : '1000分 / 全殲決勝';
+    document.getElementById('hud-objective-tag').textContent = missionType === 'DEFENSE' ? '堅守 5 波攻勢' : '1000分 / 全殲決勝';
     requestCursorLock();
   }
 
@@ -7540,7 +7542,7 @@ const MainLoop = (() => {
         subtitle = `我方守衛艦隊已全軍覆沒！${durationStr}`;
       } else if (enemiesAlive === 0 && GameState.defenseWave >= GameState.maxDefenseWaves) {
         ended = true; victory = true;
-        subtitle = `成功擊退全部 3 波敵軍突襲，南方軍港要塞仍在守軍掌握之中！${durationStr}`;
+        subtitle = `成功擊退全部 5 波敵軍突襲，南方軍港要塞仍在守軍掌握之中！${durationStr}`;
       }
     } else {
       if (alliesAlive === 0) {
